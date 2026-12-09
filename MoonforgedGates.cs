@@ -3,7 +3,6 @@ using System.IO;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
-using HarmonyLib;
 using Jotunn.Managers;
 using UnityEngine;
 
@@ -15,17 +14,14 @@ namespace Moonforged.GatesAndFences
     {
         public const string PluginGUID = "Moonforged.GatesAndFences";
         public const string PluginName = "Moonforged Gates & Fences";
-        public const string PluginVersion = "1.1.2";
+        public const string PluginVersion = "1.1.3";
 
         private AssetBundle gatesBundle;
-        private Harmony harmony;
 
         public static ConfigEntry<string> PlayerPreferredCategory;
 
         private void Awake()
         {
-            harmony = new Harmony("moonforged.gates.scalingdebug");
-            harmony.PatchAll();
 
             string resourcePath = GetPlatformBundleResourcePath();
             gatesBundle = EmbeddedAssetBundleLoader.LoadBundle(resourcePath);
@@ -82,7 +78,7 @@ namespace Moonforged.GatesAndFences
                 yield return null;
             }
 
-            RelicRegistrar.RegisterAllRelics(bundle);
+            RelicRegistrar.RegisterAllRelics(bundle, transform);
         }
     }
 

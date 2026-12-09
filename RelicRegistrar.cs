@@ -33,6 +33,9 @@ namespace Moonforged.GatesAndFences
 
     public static class RelicRegistrar
     {
+        private const string TerraceDoorPrefab = "M_Finewood_Terrace_Door";
+        private const string TerraceArchDoorPrefab = "M_Finewood_Terrace_ArchDoor";
+        private const string TerraceFanlightDoorPrefab = "M_Finewood_Terrace_Door_Arched";
         private static bool wasAlreadyRegistered = false;
 
         private static readonly HashSet<string> MetalDoorSoundPrefabs = new HashSet<string>
@@ -62,202 +65,266 @@ namespace Moonforged.GatesAndFences
 
         public static readonly List<RelicRegistration> AllRegistrations = new List<RelicRegistration>
         {
+            //.1
             new RelicRegistration("v1_SilverGate", "Silver Gate", new[] {
                 new RequirementConfig("Silver", 5), new RequirementConfig("Tin", 2)
             }, "", "building", 0, "Forge"),
 
+            //.2
             new RelicRegistration("v1_DvergrForgedGate", "Dvergr Forged Gate", new[] {
                 new RequirementConfig("BlackMetal", 5), new RequirementConfig("Bronze", 5)
             }, "", "building", 0, "Forge"),
 
+            //.3
             new RelicRegistration("v1_DvergrForgedGate3m", "Dvergr Forged Gate 3m Tall", new[] {
                 new RequirementConfig("BlackMetal", 2), new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.4
             new RelicRegistration("v1_DvergrForgedGate4m", "Dvergr Forged Gate 4m Tall", new[] {
                 new RequirementConfig("BlackMetal", 2), new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.5
             new RelicRegistration("v1_EmberlightGate", "Moonforged Emberlight Gate", new[] {
                 new RequirementConfig("BlackMetal", 5), new RequirementConfig("Bronze", 1), new RequirementConfig("Stone",5), new RequirementConfig("Resin", 2)
             }, "", "building", 0, "Forge"),
 
+            //.6
             new RelicRegistration("v1_ValkyriesGate", "Valkyrie's Gate", new[] {
                 new RequirementConfig("Iron", 3), new RequirementConfig("Bronze", 1), new RequirementConfig("Silver", 2)
             }, "A side gate to Valhalla.", "building", 0, "Forge"),
 
+            //.7
             new RelicRegistration("v1_NeoWall", "Valkyrie's New Wall", new[] {
                 new RequirementConfig("BlackMetal", 1), new RequirementConfig("Tar", 1),new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.8
             new RelicRegistration("v1_SilverFence", "Silver Fence", new[] {
                 new RequirementConfig("Silver", 2)
             }, "Silver Fence of the Howling Cavern.", "building", 0, "Forge"),
 
+            //.9
             new RelicRegistration("v1_IroncrestWardenFenceBK", "Ironcrest Warden Fence Black", new[] {
                 new RequirementConfig("Iron", 1)
             }, "", "building", 0, "Forge"),
 
+            //.10
             new RelicRegistration("v1_IroncrestWardenFenceSilver", "Ironcrest Warden Fence Silver", new[] {
                 new RequirementConfig("Silver", 1)
             }, "", "building", 0, "Forge"),
 
+            //.11
             new RelicRegistration("v1_Stonewatch_Palisade", "Stonewatch Palisade", new[] {
                 new RequirementConfig("BlackMetal", 2), new RequirementConfig("Stone", 4)
             }, "", "building", 0, "Forge"),
 
+            //.12
             new RelicRegistration("v1_GildedRingwatchFence", "Gilded Ringwatch Fence", new[] {
                 new RequirementConfig("Iron", 2), new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.13
             new RelicRegistration("v1_chain_fence", "Golden Chain Fence", new[] {
                 new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.14
             new RelicRegistration("v1_VikingArchGate", "Viking Castle Arch Gate", new[] {
                 new RequirementConfig("Stone", 5), new RequirementConfig("Wood", 5), new RequirementConfig("Coal", 5)
             }, "", "building", 0, "Workbench"),
 
+            //.15
             new RelicRegistration("v1_CurvedWoodFence", "Curved Wood Fence", new[] {
                 new RequirementConfig("Wood", 2), new RequirementConfig("FineWood", 2)
             }, "", "building", 0, "Workbench"),
 
+            //.16
             new RelicRegistration("v1_BlackFence", "Black Fence", new[] {
                 new RequirementConfig("Iron", 2), new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.17
             new RelicRegistration("v1_Wrought_iron_fence_1", "Wrought Iron Fence I", new[] {
                 new RequirementConfig("Iron", 2), new RequirementConfig("Bronze", 1)
             }, "", "building", 0, "Forge"),
 
+            //.18
             new RelicRegistration("v1_StoneBlackFence", "Stone Black Fence", new[] {
                 new RequirementConfig("Bronze", 1), new RequirementConfig("Stone", 1)
             }, "", "building", 0, "Forge"),
 
+            //.19
             new RelicRegistration("v1_VikingGate", "Moonforged Viking Gate", new[] {
                 new RequirementConfig("Coal", 4), new RequirementConfig("Wood", 10), new RequirementConfig("RoundLog", 15),new RequirementConfig("LeatherScraps", 10),
             }, "Old Viking Gate.", "building", 0, "Workbench"),
 
+            //.20
             new RelicRegistration("v1_GardenGate", "Moonforged Garden Gate", new[] {
                 new RequirementConfig("Coal", 2), new RequirementConfig("Wood", 2)
             }, "", "building", 0, "Workbench"),
 
+            //.21
             new RelicRegistration("v1_GardenFence", "Moonforged Garden Fence", new[] {
                 new RequirementConfig("Coal", 2), new RequirementConfig("Wood", 2)
             }, "", "building", 0, "Workbench"),
 
+            //.22
             new RelicRegistration("M_Garden_Fence1x1", "Small Garden Fence 1x1", new[] {
                 new RequirementConfig("Wood", 2)
             }, "", "building", 0, "Workbench"),
 
+            //.23
             new RelicRegistration("M_Garden_Fence_Medium", "Medium Garden Fence", new[] {
                 new RequirementConfig("Wood", 3)
             }, "", "building", 0, "Workbench"),
 
+            //.24
             new RelicRegistration("M_Garden_Pole1x1", "Small Garden Pole 1x1", new[] {
                 new RequirementConfig("Wood", 1)
             }, "", "building", 0, "Workbench"),
 
+            //.25
             new RelicRegistration("M_Garden_Gate_Small", "Small Garden Gate", new[] {
                 new RequirementConfig("Wood", 12)
             }, "", "building", 0, "Workbench"),
 
+            //.26
             new RelicRegistration("M_Garden_Fence2x2", "Garden Fence 2x2", new[] {
                 new RequirementConfig("Wood", 4)
             }, "", "building", 0, "Workbench"),
 
+            //.27
             new RelicRegistration("M_Garden_Fence3x2", "Garden Fence 3x2", new[] {
                 new RequirementConfig("Wood", 6)
             }, "", "building", 0, "Workbench"),
 
+            //.28
             new RelicRegistration("M_Garden_Pole2x2", "Garden Pole 2x2", new[] {
                 new RequirementConfig("Wood", 2)
             }, "", "building", 0, "Workbench"),
 
+            //.29
             new RelicRegistration("M_Garden_Gate", "Garden Gate", new[] {
                 new RequirementConfig("Wood", 24)
             }, "", "building", 0, "Workbench"),
 
+           //.30
            new RelicRegistration("v1_Element03", "Moonforged Ivy Gate", new[] {
                 new RequirementConfig("FineWood", 5), new RequirementConfig("Wood", 10)
             }, "", "building", 0, "Workbench"),
 
+            //.31
             new RelicRegistration("v1_Element04", "Moonforged Twinleaf Gate", new[] {
                 new RequirementConfig("FineWood", 5), new RequirementConfig("Wood", 10)
             }, "", "building", 0, "Workbench"),
 
+            //.32
             new RelicRegistration("v1_Element0", "Moonforged Castle Gate", new[] {
                 new RequirementConfig("Iron", 5), new RequirementConfig("Wood", 20),new RequirementConfig("Tar", 10)
             }, "", "building", 0, "Forge"),
 
-            new RelicRegistration("v1_Element01", "Moonforged Archgate", new[] {
+            //.33
+            new RelicRegistration("v1_Element01", "Moonforged Arch Gate", new[] {
                 new RequirementConfig("Stone", 10), new RequirementConfig("Wood", 10),new RequirementConfig("Iron", 2)
             }, "", "building", 0, "piece_stonecutter"),
 
+            //.34
             new RelicRegistration("v1_MoonforgedIronboundGate", "Moonforged Ironbound Gate", new[] {
                 new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 10),new RequirementConfig("Coal", 2)
             }, "", "building", 0, "Forge"),
 
+            //.35
             new RelicRegistration("v1_BlackFenceStonePillar", "Stone Black Fence Pillar", new[] {
                 new RequirementConfig("Iron", 1), new RequirementConfig("Bronze", 1), new RequirementConfig("Stone", 2),new RequirementConfig("Resin", 1)
             }, "", "building", 0, "piece_stonecutter"),
 
+            //.36
             new RelicRegistration("v1_BlackFenceStonePillar3m", "Stone Black Fence Pillar 3m", new[] {
                 new RequirementConfig("Iron", 1), new RequirementConfig("Bronze", 1), new RequirementConfig("Stone", 2),new RequirementConfig("Resin", 1)
             }, "", "building", 0, "piece_stonecutter"),
 
+            //.37
             new RelicRegistration("M_WolfGate", "Moonforged Fenrir Gate", new[] {
                 new RequirementConfig("Iron", 10),new RequirementConfig("Stone", 40),new RequirementConfig("GreydwarfEye", 10)
             }, "Twin wolves guard the threshold, forged beneath the moon’s cold fire. Their silent howls echo through the ages", "building", 0, "Forge"),
 
 
+            //.38
             new RelicRegistration("M_Hobbit_Door", "Hobbit House Door", new[] {
                 new RequirementConfig("Iron", 5),new RequirementConfig("Stone", 20),new RequirementConfig("GreydwarfEye", 10)
             }, "", "building", 0, "Forge"),
 
+            //.39
             new RelicRegistration("M_Garden_Gate_Arch", "Moonforged Arched Garden Gate", new[] {
                 new RequirementConfig("Dandelion", 5),new RequirementConfig("Thistle", 5),new RequirementConfig("Mushroom", 10)
             }, "", "building", 0, "Workbench"),
 
+             //.40
              new RelicRegistration("M_Gargoyle_Gate", "Moonforged Gargoyle Gate", new[] {
                 new RequirementConfig("Iron", 5),new RequirementConfig("Stone", 20),new RequirementConfig("GreydwarfEye", 10)
             }, "", "building", 0, "Forge"),
 
+                          //.41
                           new RelicRegistration("M_GargoyleFence_5m", "Moonforged Gargoyle Fence 5m", new[] {
                 new RequirementConfig("Iron", 5),new RequirementConfig("Stone", 20),new RequirementConfig("GreydwarfEye", 10)
             }, "", "building", 0, "Forge"),
 
+            //.42
             new RelicRegistration("M_MedievalMetalDoor", "Medieval Metal Door", new[] {
                 new RequirementConfig("Iron", 5),new RequirementConfig("Stone", 20),new RequirementConfig("GreydwarfEye", 10)
             }, "", "building", 0, "piece_stonecutter"),
 
+                        //.43
                         new RelicRegistration("Moonforged_Silent_Hill_Gate", "Moonforged Swamp Gate", new[] {
                 new RequirementConfig("Wood", 15),new RequirementConfig("ElderBark", 15)
             }, "", "building", 0, "Workbench"),
 
 
+        //.44
         new RelicRegistration("Wolf_Door", "Moonforged Stone Wolf Door", new[] {
                 new RequirementConfig("Stone", 30),new RequirementConfig("Crystal", 10),new RequirementConfig("Iron", 10),
             }, "", "building", 0, "Forge"),
 
+        //.45
         new RelicRegistration("M_Twin_Dragon_Castle_Gate", "Moonforged Twin Dragon Castle Gate", new[] {
                 new RequirementConfig("RoundLog", 10),new RequirementConfig("Iron", 10),new RequirementConfig("Wood", 10),new RequirementConfig("Coal", 10),
             }, "", "building", 0, "Forge"),
 
+        //.46
         new RelicRegistration("M_Twin_Dragon_Door", "Moonforged Twin Dragon Door", new[] {
                 new RequirementConfig("RoundLog", 5),new RequirementConfig("Iron", 2),new RequirementConfig("Wood", 5),new RequirementConfig("Coal", 2),
             }, "", "building", 0, "Forge"),
 
+        //.47
         new RelicRegistration("M_Dragon_Door", "Moonforged Dragon Door", new[] {
                 new RequirementConfig("RoundLog", 2),new RequirementConfig("Iron", 1),new RequirementConfig("Wood", 2),new RequirementConfig("Coal", 2),
             }, "", "building", 0, "Forge"),
 
+        //.48
         new RelicRegistration("M_Green_Twig_Fence", "Moonforged Green Twig Fence", new[] {
                 new RequirementConfig("Wood", 2), new RequirementConfig("Dandelion", 2),
             }, "", "building", 0, "Workbench"),
 
+        //.49
         new RelicRegistration("M_Twig_Fence", "Moonforged Twig Fence", new[] {
                 new RequirementConfig("Wood", 2),
+            }, "", "building", 0, "Workbench"),
+
+        //.50
+        new RelicRegistration(TerraceDoorPrefab, "Moonforged FineWood Terrace Door", new[] {
+                new RequirementConfig("FineWood", 15)
+            }, "", "building", 0, "Workbench"),
+
+        //.51
+        new RelicRegistration(TerraceArchDoorPrefab, "Moonforged FineWood Terrace Arch Door", new[] {
+                new RequirementConfig("FineWood", 15)
+            }, "", "building", 0, "Workbench"),
+
+        //.52
+        new RelicRegistration(TerraceFanlightDoorPrefab, "Moonforged FineWood Terrace Door with Fanlight", new[] {
+                new RequirementConfig("FineWood", 15)
             }, "", "building", 0, "Workbench")
         };
 
@@ -280,19 +347,19 @@ namespace Moonforged.GatesAndFences
             }
         }
 
-        public static void RegisterAllRelics(AssetBundle bundle)
+        public static void RegisterAllRelics(AssetBundle bundle, Transform soundTemplateParent)
         {
             if (wasAlreadyRegistered == false)
             {
                 foreach (var reg in AllRegistrations)
                 {
-                    RegisterRelic(bundle, reg);
+                    RegisterRelic(bundle, reg, soundTemplateParent);
                 }
                 wasAlreadyRegistered = true;
             }
         }
 
-        private static void RegisterRelic(AssetBundle bundle, RelicRegistration reg)
+        private static void RegisterRelic(AssetBundle bundle, RelicRegistration reg, Transform soundTemplateParent)
         {
             if (bundle == null) return;
 
@@ -360,7 +427,8 @@ namespace Moonforged.GatesAndFences
                 reg.PrefabName == "M_Twig_Fence" ||
                 reg.PrefabName == "M_Twin_Dragon_Castle_Gate" ||
                 reg.PrefabName == "M_Twin_Dragon_Door" ||
-                reg.PrefabName == "M_Dragon_Door"
+                reg.PrefabName == "M_Dragon_Door" ||
+                IsTerraceDoor(reg.PrefabName)
             )
             {
                 if (ZNetScene.instance != null)
@@ -435,7 +503,7 @@ namespace Moonforged.GatesAndFences
             if (icon != null)
                 piece.m_icon = icon;
 
-            ApplyRuntimeDoorSounds(prefab, reg.PrefabName);
+            ApplyRuntimeDoorSounds(prefab, reg.PrefabName, bundle, soundTemplateParent);
 
             var config = new PieceConfig
             {
@@ -449,7 +517,13 @@ namespace Moonforged.GatesAndFences
             PieceManager.Instance.AddPiece(new CustomPiece(prefab, false, config));
         }
 
-        private static void ApplyRuntimeDoorSounds(GameObject prefab, string prefabName)
+        private static bool IsTerraceDoor(string prefabName) =>
+            prefabName == TerraceDoorPrefab ||
+            prefabName == TerraceArchDoorPrefab ||
+            prefabName == TerraceFanlightDoorPrefab;
+
+        private static void ApplyRuntimeDoorSounds(GameObject prefab, string prefabName,
+            AssetBundle bundle, Transform soundTemplateParent)
         {
             if (prefab == null || string.IsNullOrEmpty(prefabName)) return;
 
@@ -459,36 +533,31 @@ namespace Moonforged.GatesAndFences
             Door[] doors = prefab.GetComponentsInChildren<Door>(true);
             if (doors == null || doors.Length == 0) return;
 
+            if (IsTerraceDoor(prefabName))
+            {
+                if (TryCreateTerraceDoorEffects(bundle, soundTemplateParent, out var terraceOpen, out var terraceClose))
+                    AssignDoorEffects(doors, terraceOpen, terraceClose);
+                return;
+            }
+
             string sourceDoorPrefab;
-            string[] fallbackOpenEffects;
-            string[] fallbackCloseEffects;
 
             if (MetalDoorSoundPrefabs.Contains(prefabName))
             {
                 sourceDoorPrefab = "iron_grate";
-                fallbackOpenEffects = new[] { "v2_sfx_metalgate_open", "sfx_metalgate_open" };
-                fallbackCloseEffects = new[] { "v2_sfx_metalgate_close", "sfx_metalgate_close" };
             }
             else if (NormalDoorSoundPrefabs.Contains(prefabName))
             {
                 sourceDoorPrefab = "wood_door";
-                fallbackOpenEffects = new[] { "v2_sfx_door_open", "sfx_door_open" };
-                fallbackCloseEffects = new[] { "v2_sfx_door_close", "sfx_door_close" };
             }
             else
             {
                 sourceDoorPrefab = "darkwood_gate";
-                fallbackOpenEffects = new[] { "v2_sfx_darkwood_door_open", "sfx_darkwood_door_open" };
-                fallbackCloseEffects = new[] { "v2_sfx_darkwood_door_close", "sfx_darkwood_door_close" };
             }
 
             Door sourceDoor = GetRuntimeDoor(sourceDoorPrefab);
-            EffectList openEffects = sourceDoor != null && HasEffects(sourceDoor.m_openEffects)
-                ? sourceDoor.m_openEffects
-                : CreateRuntimeEffectList(fallbackOpenEffects);
-            EffectList closeEffects = sourceDoor != null && HasEffects(sourceDoor.m_closeEffects)
-                ? sourceDoor.m_closeEffects
-                : CreateRuntimeEffectList(fallbackCloseEffects);
+            EffectList openEffects = sourceDoor != null ? sourceDoor.m_openEffects : null;
+            EffectList closeEffects = sourceDoor != null ? sourceDoor.m_closeEffects : null;
 
             if (!HasEffects(openEffects) || !HasEffects(closeEffects))
             {
@@ -496,12 +565,70 @@ namespace Moonforged.GatesAndFences
                 return;
             }
 
+            AssignDoorEffects(doors, openEffects, closeEffects);
+        }
+
+        private static void AssignDoorEffects(Door[] doors, EffectList openEffects, EffectList closeEffects)
+        {
             foreach (Door door in doors)
             {
                 if (door == null) continue;
                 door.m_openEffects = openEffects;
                 door.m_closeEffects = closeEffects;
             }
+        }
+
+        private static bool TryCreateTerraceDoorEffects(AssetBundle bundle, Transform templateParent,
+            out EffectList openEffects, out EffectList closeEffects)
+        {
+            openEffects = null;
+            closeEffects = null;
+            AudioClip openClip = bundle.LoadAsset<AudioClip>("Balcony_door_open");
+            AudioClip closeClip = bundle.LoadAsset<AudioClip>("Balcony_door_close");
+            if (openClip == null || closeClip == null)
+            {
+                Debug.LogWarning("[Moonforged Gates & Fences] Terrace door clips are missing.");
+                return false;
+            }
+
+            // EffectList spawns a local copy on each client when the synced door state changes.
+            var templates = new GameObject("Moonforged Terrace Door Sound Templates");
+            templates.SetActive(false);
+            templates.transform.SetParent(templateParent, false);
+
+            openEffects = CreateTerraceDoorEffect(openClip, templates.transform, "sfx_door_open");
+            closeEffects = CreateTerraceDoorEffect(closeClip, templates.transform, "sfx_door_close");
+            return true;
+        }
+
+        private static EffectList CreateTerraceDoorEffect(AudioClip clip, Transform templates,
+            string vanillaEffect)
+        {
+            var sound = new GameObject(clip.name);
+            sound.transform.SetParent(templates, false);
+            var audio = sound.AddComponent<AudioSource>();
+            GameObject vanillaPrefab = GetRuntimePrefab(vanillaEffect);
+            AudioSource vanillaAudio = vanillaPrefab != null ? vanillaPrefab.GetComponentInChildren<AudioSource>(true) : null;
+            audio.clip = clip;
+            audio.playOnAwake = true;
+            audio.spatialBlend = 1f;
+            audio.dopplerLevel = 0f;
+            audio.minDistance = vanillaAudio != null ? vanillaAudio.minDistance : 3f;
+            audio.maxDistance = vanillaAudio != null ? vanillaAudio.maxDistance : 30f;
+            // Play the original clip dry, including in areas with world reverb.
+            audio.bypassEffects = true;
+            audio.bypassListenerEffects = true;
+            audio.bypassReverbZones = true;
+            audio.reverbZoneMix = 0f;
+
+            var lifetime = sound.AddComponent<TimedDestruction>();
+            lifetime.m_timeout = clip.length + 0.25f;
+            lifetime.m_triggerOnAwake = true;
+
+            return new EffectList
+            {
+                m_effectPrefabs = new[] { new EffectList.EffectData { m_prefab = sound, m_enabled = true } }
+            };
         }
 
         private static Door GetRuntimeDoor(string prefabName)
@@ -528,32 +655,6 @@ namespace Moonforged.GatesAndFences
                 runtimePrefab = PrefabManager.Instance.GetPrefab(prefabName);
 
             return runtimePrefab;
-        }
-
-        private static EffectList CreateRuntimeEffectList(string[] effectPrefabNames)
-        {
-            if (effectPrefabNames == null)
-                return new EffectList { m_effectPrefabs = new EffectList.EffectData[0] };
-
-            foreach (string effectPrefabName in effectPrefabNames)
-            {
-                GameObject effectPrefab = GetRuntimePrefab(effectPrefabName);
-                if (effectPrefab == null) continue;
-
-                return new EffectList
-                {
-                    m_effectPrefabs = new[]
-                    {
-                        new EffectList.EffectData
-                        {
-                            m_prefab = effectPrefab,
-                            m_enabled = true
-                        }
-                    }
-                };
-            }
-
-            return new EffectList { m_effectPrefabs = new EffectList.EffectData[0] };
         }
 
         private static bool HasEffects(EffectList effects)
